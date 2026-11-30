@@ -24,7 +24,7 @@ iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;bord
 <body>
 <header><strong>Phrase Replay</strong><div class="actions"><a href="https://www.youtube.com/account" target="_blank" rel="noopener">YouTube 계정</a><button id="add" type="button">+ 구간 등록</button></div></header>
 <main>
-<section class="hero"><h1>생활영어, 한 장면씩.</h1><p>상황별로 표현을 고르고, 듣고 따라 말해 보세요.</p></section>
+<section class="hero"><h1>생활영어, 한 장면씩.</h1><p>상황을 고르고, 유튜브 원본 대화를 바로 들어 보세요.</p></section>
 <details>
 <summary>YouTube 재생 설정</summary>
 <p>계정 페이지에서 Premium 계정으로 로그인한 뒤 재생 위치를 선택하세요. YouTube에서 열면 해당 구간의 시작 시간으로 이동합니다. 종료 시간에 맞춰 멈추려면 앱 안에서 재생하세요.</p>
@@ -42,7 +42,7 @@ iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;bord
 <a id="youtube" target="_blank" rel="noopener" hidden>YouTube에서 구간 시작</a>
 </div>
 </article>
-<aside><h2>표현 목록</h2><div id="list"></div></aside>
+<aside><h2>학습 목록</h2><div id="list"></div></aside>
 </div>
 <p id="feedback" role="status"></p>
 <details id="registration">
@@ -63,7 +63,7 @@ iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;bord
 </main>
 <script>
 'use strict';
-const seeds = [
+const pronunciationExamples = [
   ['카페','Could I get that to go?','포장해 주실 수 있나요?','주문한 음식이나 음료를 가져갈 때'],
   ['카페','Could I have that with oat milk?','오트 밀크로 바꿔 주실 수 있나요?','라테를 주문하며 우유 종류를 바꿀 때'],
   ['식당','Could we get the check, please?','계산서 좀 주시겠어요?','미국 식당에서 식사를 마쳤을 때'],
@@ -73,6 +73,10 @@ const seeds = [
   ['일상','Do you have a minute?','잠깐 시간 괜찮아요?','상대에게 짧게 할 말이 있을 때'],
   ['일상','I’ll get back to you.','확인하고 다시 연락드릴게요.','바로 답하기 어려울 때']
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
+const seeds = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
+  id: 'scene-' + start, theme, english, meaning, start, end,
+  video: '0QPv4IitlPg', note: 'English Speaking Course · 영상 설명에 표시된 챕터'
+}));
 const get = id => document.getElementById(id);
 const storage = 'phrase-replay-v1';
 let data = {custom:[],favorites:[]};
@@ -92,7 +96,7 @@ function persist() {
   catch {get('feedback').textContent='브라우저 저장 공간을 사용할 수 없어 이번 세션에서만 유지됩니다.';return false;}
 }
 function rows() {
-  return [...seeds,...data.custom].filter(item =>
+  return [...seeds,...data.custom,...(filter === '즐겨찾기' ? pronunciationExamples : [])].filter(item =>
     filter === '전체' || item.theme === filter ||
     (filter === '즐겨찾기' && data.favorites.includes(item.id)));
 }
