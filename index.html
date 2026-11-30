@@ -128,6 +128,14 @@ function toggleButton(text,pressed,onClick) {
   button.onclick = onClick;
   return button;
 }
+let currentUtterance;
+let speechStartTimer;
+function stopPronunciation() {
+  if (!currentUtterance) return;
+  currentUtterance = undefined;
+  clearTimeout(speechStartTimer);
+  window.speechSynthesis.cancel();
+}
 function render() {
   const items = rows();
   const item = items.find(row=>row.id === selected) ?? items[0];
@@ -138,13 +146,15 @@ function render() {
     selected=row.id;render();
   })));
   for (const [index, row] of items.entries()) {
-    if (!row.video) continue;
     const playLink = document.createElement('a');
-    playLink.href = 'https://www.youtube.com/watch?v='+row.video+'&t='+row.start+'s';
+    playLink.href = row.video
+      ? 'https://www.youtube.com/watch?v='+row.video+'&t='+row.start+'s'
+      : 'https://youglish.com/pronounce/'+encodeURIComponent(row.english)+'/english/us';
     playLink.target = '_blank';
     playLink.rel = 'noopener';
-    playLink.textContent = '▶ 원본 재생';
-    playLink.setAttribute('aria-label', row.english+' · YouTube 원본 재생');
+    const linkLabel = row.video ? '원본 재생' : '영상 예문 검색';
+    playLink.textContent = '▶ '+linkLabel;
+    playLink.setAttribute('aria-label', row.english+' · '+linkLabel);
     const entry = document.createElement('div');
     entry.className = 'scene-row';
     const detail = get('list').children[index];
@@ -154,7 +164,7 @@ function render() {
   if (!items.length) get('list').textContent='저장한 즐겨찾기가 없습니다.';
   get('card').hidden = !item;
   get('video').replaceChildren();
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopPronunciation();
   if (!item) return;
   get('category').textContent = (item.source || item.theme) + (item.video ? ' · YouTube' : ' · 발음 예제');
   get('english').textContent = item.english;
@@ -182,15 +192,42 @@ function updateMeaning(item) {
 }
 function play(item) {
   if (!item.video) {
-    if (!('speechSynthesis' in window)) {
-      get('feedback').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';
+    const synth = window.speechSynthesis;
+    const feedback = get('feedback');
+    const unavailable = '발음을 재생할 수 없습니다. 학습 목록의 영상 예문 검색을 이용해 주세요.';
+    if (!synth || typeof SpeechSynthesisUtterance !== 'function') {
+      feedback.textContent = unavailable;
       return;
     }
-    window.speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(item.english);
-    voice.lang='en-US';
-    voice.rate=0.9;
-    window.speechSynthesis.speak(voice);
+    stopPronunciation();
+    const utterance = new SpeechSynthesisUtterance(item.english);
+    const voices = synth.getVoices();
+    const englishVoice = voices.find(voice => voice.lang.toLowerCase() === 'en-us')
+      || voices.find(voice => /^en[-_]/i.test(voice.lang));
+    if (englishVoice) utterance.voice = englishVoice;
+    utterance.lang = englishVoice?.lang || 'en-US';
+    utterance.rate = 0.9;
+    currentUtterance = utterance;
+    const finish = message => {
+      if (currentUtterance !== utterance) return;
+      clearTimeout(speechStartTimer);
+      currentUtterance = undefined;
+      feedback.textContent = message;
+    };
+    utterance.onstart = () => {
+      if (currentUtterance !== utterance) return;
+      clearTimeout(speechStartTimer);
+      feedback.textContent = '영어 발음 재생 중';
+    };
+    utterance.onend = () => finish('');
+    utterance.onerror = () => finish(unavailable);
+    feedback.textContent = '';
+    speechStartTimer = setTimeout(() => {
+      finish(unavailable);
+      synth.cancel();
+    }, 3500);
+    try { synth.speak(utterance); }
+    catch { finish(unavailable); }
     return;
   }
   const frame = document.createElement('iframe');
