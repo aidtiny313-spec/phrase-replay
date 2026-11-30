@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="theme-color" content="#173b30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Phrase Replay · 생활영어</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#212d28;background:#f6f4ed;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}
+header,main{max-width:1024px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header .actions{margin:0;justify-content:flex-end}header strong{font-size:1.25rem;letter-spacing:-.05em}.hero{background:#173b30;color:#fff;padding:clamp(24px,5vw,56px);border-radius:26px}
+.hero p{color:#d5e7d9}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.08;margin:.2em 0;letter-spacing:-.065em}h2{margin:0 0 14px}
+nav,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button,a{border-radius:999px;padding:9px 15px;border:1px solid #a9b8af;background:#fff;color:inherit;cursor:pointer}a{text-decoration:none}button[aria-pressed=true],.primary{background:#225541;color:#fff;border-color:#225541}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}article,aside,details{background:#fff;border:1px solid #dce1d9;border-radius:20px;padding:20px}
+#list{display:grid;align-content:start;gap:8px}#list button{text-align:left;border-radius:12px}#english{font-family:Georgia,serif;font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.15;margin:.35em 0}#meaning{min-height:1.5em}small,#note{color:#52655a}
+iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;margin:12px 0}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}form{display:grid;gap:12px;margin-top:16px}label{display:grid;gap:4px}input,select{width:100%;padding:9px;border:1px solid #a9b8af;border-radius:8px}.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:660px){header,main{padding:16px}.grid{grid-template-columns:1fr}aside{order:2}}
+</style>
+</head>
+<body>
+<header><strong>Phrase Replay</strong><div class="actions"><a href="https://www.youtube.com/account" target="_blank" rel="noopener">YouTube 계정</a><button id="add" type="button">+ 구간 등록</button></div></header>
+<main>
+<section class="hero"><h1>생활영어, 한 장면씩.</h1><p>상황별로 표현을 고르고, 듣고 따라 말해 보세요.</p></section>
+<details>
+<summary>YouTube 재생 설정</summary>
+<p>계정 페이지에서 Premium 계정으로 로그인한 뒤 재생 위치를 선택하세요. YouTube에서 열면 해당 구간의 시작 시간으로 이동합니다. 종료 시간에 맞춰 멈추려면 앱 안에서 재생하세요.</p>
+<label for="playback">영상 재생 위치</label>
+<select id="playback"><option value="youtube">YouTube에서 열기 · 로그인한 계정 사용</option><option value="embed">앱 안에서 구간 재생</option></select>
+</details>
+<nav id="filters" aria-label="학습 주제"></nav>
+<div class="grid">
+<article id="card">
+<small id="category"></small><h2 id="english" lang="en"></h2><p id="meaning"></p><p id="note"></p>
+<div id="video"></div><div class="actions">
+<button id="listen" class="primary" type="button"></button>
+<button id="translate" type="button"></button>
+<button id="favorite" type="button"></button>
+<a id="youtube" target="_blank" rel="noopener" hidden>YouTube에서 구간 시작</a>
+</div>
+</article>
+<aside><h2>표현 목록</h2><div id="list"></div></aside>
+</div>
+<p id="feedback" role="status"></p>
+<details id="registration">
+<summary>유튜브 학습 구간 등록</summary>
+<form id="form">
+<label>유튜브 링크<input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…"></label>
+<div class="times">
+<label>시작 (초)<input name="start" type="number" min="0" value="0" required></label>
+<label>종료 (초)<input name="end" type="number" min="1" value="15" required></label>
+</div>
+<label>상황<select name="theme"><option>카페</option><option>식당</option><option>여행</option><option>일상</option></select></label>
+<label>영어 표현<input name="english" required maxlength="200" placeholder="Could I get that to go?"></label>
+<label>한국어 뜻<input name="meaning" required maxlength="200" placeholder="포장해 주실 수 있나요?"></label>
+<button class="primary">구간 저장</button>
+<p id="error" role="alert"></p>
+</form>
+</details>
+</main>
+<script>
+'use strict';
+const seeds = [
+  ['카페','Could I get that to go?','포장해 주실 수 있나요?','주문한 음식이나 음료를 가져갈 때'],
+  ['카페','Could I have that with oat milk?','오트 밀크로 바꿔 주실 수 있나요?','라테를 주문하며 우유 종류를 바꿀 때'],
+  ['식당','Could we get the check, please?','계산서 좀 주시겠어요?','미국 식당에서 식사를 마쳤을 때'],
+  ['식당','Is there a table for two?','두 명 앉을 자리 있나요?','예약 없이 식당에 들어갔을 때'],
+  ['여행','Where can I catch the shuttle?','셔틀은 어디에서 타나요?','공항에서 호텔 셔틀을 찾을 때'],
+  ['여행','Can I leave my bags here?','여기에 짐을 맡겨도 될까요?','호텔 체크인 전에 도착했을 때'],
+  ['일상','Do you have a minute?','잠깐 시간 괜찮아요?','상대에게 짧게 할 말이 있을 때'],
+  ['일상','I’ll get back to you.','확인하고 다시 연락드릴게요.','바로 답하기 어려울 때']
+].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
+const get = id => document.getElementById(id);
+const storage = 'phrase-replay-v1';
+let data = {custom:[],favorites:[]};
+try {
+  const saved = JSON.parse(localStorage.getItem(storage));
+  if (Array.isArray(saved?.custom) && Array.isArray(saved?.favorites)) data = saved;
+} catch {}
+get('playback').value = data.playback === 'embed' ? 'embed' : 'youtube';
+get('playback').onchange = event => {
+  data.playback = event.target.value;
+  persist();
+  render();
+};
+let filter = '전체', selected = seeds[0].id, hiddenMeaning = false;
+function persist() {
+  try {localStorage.setItem(storage,JSON.stringify(data));return true;}
+  catch {get('feedback').textContent='브라우저 저장 공간을 사용할 수 없어 이번 세션에서만 유지됩니다.';return false;}
+}
+function rows() {
+  return [...seeds,...data.custom].filter(item =>
+    filter === '전체' || item.theme === filter ||
+    (filter === '즐겨찾기' && data.favorites.includes(item.id)));
+}
+function toggleButton(text,pressed,onClick) {
+  const button = document.createElement('button');
+  button.textContent = text;
+  button.setAttribute('aria-pressed',String(pressed));
+  button.onclick = onClick;
+  return button;
+}
+function render() {
+  const items = rows();
+  const item = items.find(row=>row.id === selected) ?? items[0];
+  selected = item?.id;
+  get('filters').replaceChildren(...['전체','카페','식당','여행','일상','즐겨찾기'].map(theme=>
+    toggleButton(theme,filter===theme,()=>{filter=theme;render();})));
+  get('list').replaceChildren(...items.map(row=>toggleButton(row.english,row.id===selected,()=>{
+    selected=row.id;render();
+  })));
+  if (!items.length) get('list').textContent='저장한 즐겨찾기가 없습니다.';
+  get('card').hidden = !item;
+  get('video').replaceChildren();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (!item) return;
+  get('category').textContent = item.theme + (item.video ? ' · YouTube' : ' · 발음 예제');
+  get('english').textContent = item.english;
+  get('note').textContent = item.note || '영상에 영어 CC가 있으면 플레이어에서 켤 수 있습니다.';
+  get('listen').textContent = item.video ? '구간 재생 · 다시 듣기' : '영어 발음 듣기';
+  const openOnYouTube = Boolean(item.video) && get('playback').value === 'youtube';
+  get('listen').hidden = openOnYouTube;
+  get('youtube').classList.toggle('primary', openOnYouTube);
+  get('youtube').hidden = !item.video;
+  if (item.video) get('youtube').href = 'https://www.youtube.com/watch?v='+item.video+'&t='+item.start+'s';
+  get('listen').onclick = () => play(item);
+  updateMeaning(item);
+  get('translate').onclick = ()=>{hiddenMeaning=!hiddenMeaning;updateMeaning(item);};
+  const starred = data.favorites.includes(item.id);
+  get('favorite').setAttribute('aria-pressed',String(starred));
+  get('favorite').textContent = starred ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기';
+  get('favorite').onclick = ()=>{
+    data.favorites = starred ? data.favorites.filter(id=>id!==item.id) : [...data.favorites,item.id];
+    persist();render();
+  };
+}
+function updateMeaning(item) {
+  get('meaning').textContent = hiddenMeaning ? '한국어 뜻이 가려져 있습니다.' : item.meaning;
+  get('translate').textContent = hiddenMeaning ? '뜻 보기' : '뜻 가리기';
+}
+function play(item) {
+  if (!item.video) {
+    if (!('speechSynthesis' in window)) {
+      get('feedback').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(item.english);
+    voice.lang='en-US';
+    voice.rate=0.9;
+    window.speechSynthesis.speak(voice);
+    return;
+  }
+  const frame = document.createElement('iframe');
+  const params = new URLSearchParams({
+    start:item.start,end:item.end,cc_load_policy:'1',cc_lang_pref:'en',autoplay:'1',playsinline:'1',hl:'ko'
+  });
+  frame.src = 'https://www.youtube.com/embed/'+item.video+'?'+params;
+  frame.title = item.english+' — YouTube';
+  frame.allow='autoplay; encrypted-media; picture-in-picture';
+  frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  get('video').replaceChildren(frame);
+}
+function videoId(raw) {
+  const url = new URL(raw);
+  if (!['https:','http:'].includes(url.protocol)) return null;
+  const parts = url.pathname.split('/').filter(Boolean);
+  let id;
+  if (url.hostname === 'youtu.be') id = parts[0];
+  if (['youtube.com','www.youtube.com','m.youtube.com'].includes(url.hostname)) {
+    if (url.pathname === '/watch') id = url.searchParams.get('v');
+    if (['shorts','embed','live'].includes(parts[0])) id = parts[1];
+  }
+  return /^[\w-]{11}$/.test(id ?? '') ? id : null;
+}
+get('add').onclick=()=>{
+  get('registration').open=true;
+  get('form').elements.url.focus();
+};
+get('form').onsubmit=event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const values=new FormData(form);
+  const start=Number(values.get('start')),end=Number(values.get('end'));
+  let video;
+  try {video=videoId(values.get('url'));} catch {}
+  const english=values.get('english').trim(),meaning=values.get('meaning').trim();
+  if (!video || !Number.isSafeInteger(start) || start<0 || !Number.isSafeInteger(end) || end<=start || !english || !meaning) {
+    get('error').textContent='유튜브 링크, 두 표현, 시작보다 큰 종료 시간을 확인해 주세요.';
+    return;
+  }
+  const id='custom-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+  data.custom.push({id,video,start,end,english,meaning,theme:values.get('theme')});
+  if (persist()) get('feedback').textContent='유튜브 학습 구간을 저장했습니다.';
+  get('error').textContent='';
+  form.reset();
+  get('registration').open=false;
+  selected=id;
+  filter='전체';
+  render();
+  get('card').scrollIntoView({block:'nearest'});
+};
+render();
+</script>
+</body>
+</html>
