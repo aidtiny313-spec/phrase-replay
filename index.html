@@ -72,7 +72,23 @@ const pronunciationExamples = [
   ['여행','Where can I catch the shuttle?','셔틀은 어디에서 타나요?','공항에서 호텔 셔틀을 찾을 때'],
   ['여행','Can I leave my bags here?','여기에 짐을 맡겨도 될까요?','호텔 체크인 전에 도착했을 때'],
   ['일상','Do you have a minute?','잠깐 시간 괜찮아요?','상대에게 짧게 할 말이 있을 때'],
-  ['일상','I’ll get back to you.','확인하고 다시 연락드릴게요.','바로 답하기 어려울 때']
+  ['일상','I’ll get back to you.','확인하고 다시 연락드릴게요.','바로 답하기 어려울 때'],
+  // 2026-11-30
+  ['카페','Could you make it half sweet?','단맛을 절반 정도로 줄여 주실 수 있나요?','시럽이 들어가는 음료의 당도를 조절할 때'],
+  ['카페','Do you have anything decaf?','디카페인으로 마실 만한 게 있나요?','카페인 없는 음료를 찾을 때'],
+  ['카페','Could I get an extra shot?','샷 하나 추가해 주실 수 있나요?','커피를 더 진하게 마시고 싶을 때'],
+  ['카페','Is this seat taken?','여기 자리 있나요?','붐비는 카페에서 빈 의자를 써도 되는지 물을 때'],
+  ['식당','Does this come with a side?','이 메뉴에 사이드가 같이 나오나요?','메인 메뉴에 곁들임 음식이 포함되는지 확인할 때'],
+  ['식당','How spicy is this dish?','이 요리는 얼마나 매워요?','주문하기 전에 메뉴의 매운 정도를 확인할 때'],
+  ['식당','Could we have some more water?','물 좀 더 주시겠어요?','식사 중에 물이 떨어졌을 때'],
+  ['식당','We’re still deciding, thanks.','아직 메뉴를 고르는 중이에요.','직원이 주문을 받으러 왔는데 시간이 더 필요할 때'],
+  ['여행','Do I need to change trains?','기차를 갈아타야 하나요?','목적지까지 직행인지 환승이 필요한지 확인할 때'],
+  ['여행','Is breakfast included in the room rate?','객실 요금에 조식이 포함돼 있나요?','호텔 체크인 때 조식 포함 여부를 확인할 때'],
+  ['여행','Is this the line for passport control?','여기가 여권 심사 줄인가요?','공항에서 어느 줄에 서야 하는지 확인할 때'],
+  ['여행','Could you show me where we are on the map?','지도에서 지금 위치를 짚어 주실 수 있나요?','낯선 곳에서 현재 위치를 확인할 때'],
+  ['일상','I’m running a few minutes late.','몇 분 정도 늦을 것 같아요.','약속 시간에 조금 늦는다고 미리 알릴 때'],
+  ['일상','I must have left my keys at home.','열쇠를 집에 두고 온 것 같아요.','밖에서 열쇠가 없다는 걸 알아차렸을 때'],
+  ['일상','Let me know when you get there.','도착하면 알려 줘요.','상대가 목적지에 잘 도착했는지 확인하고 싶을 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
@@ -101,7 +117,7 @@ function persist() {
   catch {get('feedback').textContent='브라우저 저장 공간을 사용할 수 없어 이번 세션에서만 유지됩니다.';return false;}
 }
 function rows() {
-  return [...seeds,...data.custom,...(filter === '즐겨찾기' ? pronunciationExamples : [])].filter(item =>
+  return [...seeds,...data.custom,...pronunciationExamples.slice(filter === '즐겨찾기' ? 0 : 8)].filter(item =>
     filter === '전체' || item.theme === filter ||
     (filter === '즐겨찾기' && data.favorites.includes(item.id)));
 }
