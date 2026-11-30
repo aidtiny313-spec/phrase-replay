@@ -25,7 +25,7 @@ iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;bord
 <body>
 <header><strong>Phrase Replay</strong><div class="actions"><a href="https://www.youtube.com/account" target="_blank" rel="noopener">YouTube 계정</a><button id="add" type="button">+ 구간 등록</button></div></header>
 <main>
-<section class="hero"><h1>생활영어, 한 장면씩.</h1><p>상황을 고르고, 유튜브 원본 대화를 바로 들어 보세요.</p></section>
+<section class="hero"><h1>생활영어, 한 장면씩.</h1><p>미드와 영화 속 구어체를 듣고, 일상에서 쓸 표현을 익혀 보세요.</p></section>
 <details>
 <summary>YouTube 재생 설정</summary>
 <p>계정 페이지에서 Premium 계정으로 로그인한 뒤 재생 위치를 선택하세요. YouTube에서 열면 해당 구간의 시작 시간으로 이동합니다. 종료 시간에 맞춰 멈추려면 앱 안에서 재생하세요.</p>
@@ -74,10 +74,14 @@ const pronunciationExamples = [
   ['일상','Do you have a minute?','잠깐 시간 괜찮아요?','상대에게 짧게 할 말이 있을 때'],
   ['일상','I’ll get back to you.','확인하고 다시 연락드릴게요.','바로 답하기 어려울 때']
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
-const seeds = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
+const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
   video: '0QPv4IitlPg', note: 'English Speaking Course · 영상 설명에 표시된 챕터'
 }));
+const screenClips = [["미드","Pivot!","방향을 틀어!","8w3wmQAMoxQ","Friends · TBS","가구를 옮길 때는 “Can you turn it a little?”이 더 자연스러워요."],["미드","I declare bankruptcy!","파산을 선언합니다!","C-m3RtoguAQ","The Office · The Office 공식 채널","거창한 말투가 웃긴 장면이에요. 돈이 없다고 가볍게 말할 땐 “I’m broke.”"],["영화","What, like it’s hard?","왜, 그게 어려워?","BfIZkkCvyCs","Legally Blonde · MGM","상대가 놀랐을 때 능청스럽게 받아치는 말이에요. 말투에 따라 비꼬는 느낌이 납니다."],["영화","You had me at hello.","처음 인사할 때부터 이미 마음이 넘어갔어.","AyrP-pwDayE","Jerry Maguire · Movieclips","친구가 맛집을 소개할 때 “You had me at free dessert.”처럼 응용할 수 있어요."],["영화","So you’re telling me there’s a chance?","그러니까 가능성이 있다는 거네?","TT-pSSHoTIg","Dumb and Dumber · Netflix Is A Joke","가능성이 거의 없다는 말에서 희망을 찾아 농담할 때 써요."],["영화","As you wish.","원하시는 대로요.","niul8Hy-3wk","The Princess Bride · Movieclips","일상에서 상대의 선택에 편하게 맞춰줄 때는 “Works for me.”도 쓸 수 있어요."]].map(([theme,english,meaning,video,source,note]) => ({
+  id: 'screen-' + video, theme, english, meaning, video, source, note, start: 0
+}));
+const seeds = [...screenClips,...conversationChapters];
 const get = id => document.getElementById(id);
 const storage = 'phrase-replay-v1';
 let data = {custom:[],favorites:[]};
@@ -112,7 +116,7 @@ function render() {
   const items = rows();
   const item = items.find(row=>row.id === selected) ?? items[0];
   selected = item?.id;
-  get('filters').replaceChildren(...['전체','카페','식당','여행','일상','즐겨찾기'].map(theme=>
+  get('filters').replaceChildren(...['전체','미드','영화','카페','식당','여행','일상','즐겨찾기'].map(theme=>
     toggleButton(theme,filter===theme,()=>{filter=theme;render();})));
   get('list').replaceChildren(...items.map(row=>toggleButton(row.english,row.id===selected,()=>{
     selected=row.id;render();
@@ -136,7 +140,7 @@ function render() {
   get('video').replaceChildren();
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (!item) return;
-  get('category').textContent = item.theme + (item.video ? ' · YouTube' : ' · 발음 예제');
+  get('category').textContent = (item.source || item.theme) + (item.video ? ' · YouTube' : ' · 발음 예제');
   get('english').textContent = item.english;
   get('note').textContent = item.note || '영상에 영어 CC가 있으면 플레이어에서 켤 수 있습니다.';
   get('listen').textContent = item.video ? '구간 재생 · 다시 듣기' : '영어 발음 듣기';
@@ -175,7 +179,7 @@ function play(item) {
   }
   const frame = document.createElement('iframe');
   const params = new URLSearchParams({
-    start:item.start,end:item.end,cc_load_policy:'1',cc_lang_pref:'en',autoplay:'1',playsinline:'1',hl:'ko'
+    start:item.start,...(item.end ? {end:item.end} : {}),cc_load_policy:'1',cc_lang_pref:'en',autoplay:'1',playsinline:'1',hl:'ko'
   });
   frame.src = 'https://www.youtube.com/embed/'+item.video+'?'+params;
   frame.title = item.english+' — YouTube';
