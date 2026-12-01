@@ -89,6 +89,22 @@ const pronunciationExamples = [
   ['일상','I’m running a few minutes late.','몇 분 정도 늦을 것 같아요.','약속 시간에 조금 늦는다고 미리 알릴 때'],
   ['일상','I must have left my keys at home.','열쇠를 집에 두고 온 것 같아요.','밖에서 열쇠가 없다는 걸 알아차렸을 때'],
   ['일상','Let me know when you get there.','도착하면 알려 줘요.','상대가 목적지에 잘 도착했는지 확인하고 싶을 때'],
+  // 2026-12-01
+  ['카페','What’s the Wi-Fi password?','와이파이 비밀번호가 뭐예요?','카페에서 노트북을 인터넷에 연결하려고 할 때'],
+  ['카페','Could you warm up this croissant?','이 크루아상 데워 주실 수 있나요?','진열대에서 고른 빵을 따뜻하게 먹고 싶을 때'],
+  ['카페','Can I use my own mug?','제가 가져온 컵을 써도 될까요?','개인 컵에 커피를 담아 달라고 할 때'],
+  ['식당','Could you put the dressing on the side?','드레싱은 따로 주실 수 있나요?','샐러드에 드레싱을 원하는 만큼 뿌리고 싶을 때'],
+  ['식당','Does this contain peanuts?','여기에 땅콩이 들어가나요?','땅콩 알레르기가 있어 주문 전에 재료를 확인할 때'],
+  ['식당','Could we split the bill?','계산을 나눠서 할 수 있을까요?','같이 식사한 사람들과 비용을 나눠 내고 싶을 때'],
+  ['식당','I think this was meant for another table.','이건 다른 테이블에서 주문한 것 같아요.','주문하지 않은 음식이 나왔을 때'],
+  ['여행','How long is the layover?','환승 대기 시간이 얼마나 되나요?','경유 항공편을 예약하기 전에 대기 시간을 확인할 때'],
+  ['여행','Could I get a room away from the elevator?','엘리베이터에서 떨어진 방으로 주실 수 있나요?','호텔 체크인 때 복도 소음이 적은 방을 요청할 때'],
+  ['여행','Which platform does the train leave from?','기차는 몇 번 승강장에서 출발하나요?','역에서 타야 할 열차의 승강장을 찾을 때'],
+  ['여행','My suitcase didn’t come out on the carousel.','수하물 벨트에서 제 캐리어가 안 나왔어요.','공항 수하물 서비스 창구에 짐이 도착하지 않았다고 알릴 때'],
+  ['일상','Can we take a rain check?','우리 다음에 해도 될까요?','오늘 제안받은 약속을 다음으로 미루고 싶을 때'],
+  ['일상','Could you turn the volume down a bit?','소리 좀 줄여 줄래요?','같이 있는 사람이 틀어 놓은 영상 소리가 클 때'],
+  ['일상','I can’t quite make out what you’re saying.','무슨 말씀인지 잘 안 들려요.','전화 음질이 좋지 않아 상대의 말을 알아듣기 어려울 때'],
+  ['일상','Would you mind keeping an eye on my bag?','제 가방 좀 봐주실래요?','잠깐 자리를 비우면서 일행에게 가방을 부탁할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
