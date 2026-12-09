@@ -220,6 +220,22 @@ const pronunciationExamples = [
   ['일상','I’m going to sit this one out.','이번에는 저는 빠질게요.','친구들이 함께 하자는 활동에 이번만 참여하지 않겠다고 말할 때'],
   ['일상','Can we pick this up tomorrow?','이거 내일 이어서 해도 될까요?','오늘 끝내기 어려운 일을 다음 날 계속하고 싶을 때'],
   ['일상','I didn’t mean to interrupt.','말을 끊으려던 건 아니었어요.','상대가 아직 말하고 있는데 실수로 끼어들었을 때'],
+  // 2026-12-09
+  ['카페','Can I use my points on this order?','이번 주문에 적립 포인트를 쓸 수 있나요?','카페 결제 전에 쌓아 둔 포인트를 사용하고 싶을 때'],
+  ['카페','Does the matcha come sweetened?','말차에 기본으로 단맛이 들어가나요?','말차 음료를 주문하기 전에 가당 여부를 물을 때'],
+  ['카페','Is the lid on tight?','뚜껑이 꽉 닫혔나요?','테이크아웃 음료를 들고 나가기 전에 새지 않을지 확인할 때'],
+  ['식당','Are the portions big enough for two?','양이 두 사람이 먹기에 충분한가요?','메인 요리 하나를 둘이 나눠 먹을 수 있을지 확인할 때'],
+  ['식당','Can you put a candle on the dessert?','디저트에 초 하나 꽂아 주실 수 있나요?','식당에서 일행의 생일을 축하하려고 할 때'],
+  ['식당','Could you let us know when our table is ready?','자리가 준비되면 알려 주실 수 있나요?','대기 명단에 이름을 올리고 근처에서 기다릴 때'],
+  ['식당','Would you mind taking this plate away?','이 접시 좀 치워 주시겠어요?','다 먹은 접시를 치워 식탁에 공간을 내고 싶을 때'],
+  ['여행','Can I top up this transit card here?','여기서 이 교통카드를 충전할 수 있나요?','여행지의 역이나 편의점에서 교통카드 잔액을 채울 때'],
+  ['여행','Is tap water safe to drink here?','여기서는 수돗물을 마셔도 되나요?','숙소에서 수돗물을 식수로 쓸 수 있는지 물을 때'],
+  ['여행','Does this room face the street?','이 방은 도로 쪽을 향하고 있나요?','호텔 방의 창문이 어느 쪽으로 나 있는지 확인할 때'],
+  ['여행','Where’s the lost and found?','분실물 센터가 어디에 있나요?','역이나 공항에서 잃어버린 물건을 찾으러 갈 때'],
+  ['일상','I can cover for you this afternoon.','오늘 오후엔 제가 대신 맡아 줄 수 있어요.','동료가 잠시 자리를 비워야 해서 업무를 대신 봐주겠다고 할 때'],
+  ['일상','I’ll keep that in mind.','그거 기억해 둘게요.','상대가 나중에 참고할 만한 조언을 해 줬을 때'],
+  ['일상','Let’s talk it through before we decide.','결정하기 전에 충분히 얘기해 봐요.','같이 내릴 결정에 앞서 서로의 생각을 듣고 싶을 때'],
+  ['일상','I need to get my watch fixed.','시계를 수리 맡겨야겠어요.','손목시계가 멈춰 수리점에 가져갈 계획을 말할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
