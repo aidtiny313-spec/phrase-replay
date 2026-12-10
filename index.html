@@ -236,6 +236,22 @@ const pronunciationExamples = [
   ['일상','I’ll keep that in mind.','그거 기억해 둘게요.','상대가 나중에 참고할 만한 조언을 해 줬을 때'],
   ['일상','Let’s talk it through before we decide.','결정하기 전에 충분히 얘기해 봐요.','같이 내릴 결정에 앞서 서로의 생각을 듣고 싶을 때'],
   ['일상','I need to get my watch fixed.','시계를 수리 맡겨야겠어요.','손목시계가 멈춰 수리점에 가져갈 계획을 말할 때'],
+  // 2026-12-10
+  ['카페','Could you leave off the whipped cream?','휘핑크림은 빼 주실 수 있나요?','휘핑크림이 기본으로 올라가는 음료를 주문할 때'],
+  ['카페','What time do you stop serving coffee?','커피 주문은 몇 시까지 받아요?','매장 문을 닫기 전에 커피를 주문할 수 있는 시간을 확인할 때'],
+  ['카페','Do you sell whole beans by the bag?','원두를 갈지 않은 상태로 봉지째 판매하나요?','카페에서 마신 커피를 집에서도 내려 마시고 싶을 때'],
+  ['카페','Could I get a drink carrier for these?','이 음료들을 담을 캐리어 하나 주실 수 있나요?','테이크아웃 음료 여러 잔을 한꺼번에 들고 갈 때'],
+  ['식당','Do you take reservations for the patio?','야외석도 예약할 수 있나요?','식당에 전화해서 테라스 자리를 미리 잡을 수 있는지 물을 때'],
+  ['식당','Could you check whether this dish can be made vegetarian?','이 요리를 채식으로 준비할 수 있는지 확인해 주실 수 있나요?','마음에 드는 메뉴를 고기 없이 주문할 수 있는지 물을 때'],
+  ['식당','Does this come in a smaller portion?','이 메뉴는 양이 더 적은 것도 있나요?','배가 많이 고프지 않아 작은 분량으로 주문하고 싶을 때'],
+  ['여행','Where can I get a luggage cart?','짐 카트는 어디서 가져올 수 있나요?','공항에서 무거운 짐 여러 개를 옮겨야 할 때'],
+  ['여행','Can I get a refund if the tour is canceled?','투어가 취소되면 환불받을 수 있나요?','투어 예약 전에 주최 측 취소 시 환불 조건을 확인할 때'],
+  ['여행','Is there a step-free entrance?','계단 없이 들어갈 수 있는 입구가 있나요?','유모차나 바퀴 달린 짐을 끌고 관광 시설에 들어갈 때'],
+  ['여행','Could you show me how to use the room thermostat?','객실 온도 조절기 사용법을 알려 주실 수 있나요?','호텔 방 온도를 조절하는 방법을 모를 때'],
+  ['일상','I’ll swing by after work.','퇴근하고 잠깐 들를게요.','일이 끝난 뒤 상대가 있는 곳에 잠깐 방문하기로 할 때'],
+  ['일상','It slipped my mind.','깜빡했어요.','기억하고 있던 약속이나 할 일을 잊었다고 인정할 때'],
+  ['일상','Could you save me a copy?','제 몫으로 한 부 남겨 줄래요?','여러 사람에게 나눠 주는 자료를 나중에 받고 싶을 때'],
+  ['일상','I’m trying to cut back on screen time.','화면 보는 시간을 줄이려고 해요.','휴대폰이나 컴퓨터를 쓰는 습관을 바꾸려 한다고 말할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
