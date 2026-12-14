@@ -300,6 +300,22 @@ const pronunciationExamples = [
   ['일상','I can’t find the receipt.','영수증을 못 찾겠어요.','물건을 교환하려는데 구매 영수증이 보이지 않을 때'],
   ['일상','Could you hand me a towel?','수건 하나 건네줄래요?','손이 젖어 가까운 사람에게 수건을 부탁할 때'],
   ['일상','The washing machine is still running.','세탁기가 아직 돌아가고 있어요.','빨래가 끝났는지 묻는 사람에게 진행 상태를 알려 줄 때'],
+  // 2026-12-14
+  ['카페','Is this coffee available as a subscription?','이 커피는 정기 배송으로도 받을 수 있나요?','카페에서 마음에 든 원두를 정기적으로 받아 보고 싶을 때'],
+  ['카페','What tea would you pair with this cake?','이 케이크에는 어떤 차가 잘 어울려요?','먼저 고른 케이크에 어울리는 차를 추천받을 때'],
+  ['카페','Could you put the pastries in a box?','빵을 상자에 담아 주실 수 있나요?','모양이 쉽게 눌리는 빵을 여러 개 사서 가져갈 때'],
+  ['카페','Could you ring up the coffee and the beans together?','커피랑 원두를 한 번에 계산해 주실 수 있나요?','음료 주문에 원두 구매를 더해 한 번에 결제할 때'],
+  ['식당','Does the price include the buffet and drinks?','이 가격에 뷔페와 음료가 모두 포함돼 있나요?','뷔페에 들어가기 전에 식사와 음료가 같은 요금에 포함되는지 물을 때'],
+  ['식당','Could you check whether our order went through?','저희 주문이 들어갔는지 확인해 주실 수 있나요?','테이블에서 QR로 주문했는데 접수 알림이 오지 않을 때'],
+  ['식당','Can we sit at the bar while we wait?','기다리는 동안 바에 앉아 있어도 될까요?','식탁이 준비될 때까지 바 좌석에서 기다리고 싶을 때'],
+  ['여행','Could you drop me off at the main entrance?','정문 앞에 내려 주실 수 있나요?','택시 기사에게 목적지의 정확한 하차 위치를 알려 줄 때'],
+  ['여행','Is the hiking trail marked along the way?','등산로 중간중간에 길 표시가 있나요?','갈림길에서 길을 찾기 쉬운지 출발 전에 확인할 때'],
+  ['여행','Do I have to take my laptop out of my bag?','노트북을 가방에서 꺼내야 하나요?','공항 보안 검색대에서 노트북을 따로 꺼내는지 물을 때'],
+  ['여행','Can I bring my own towel to the pool?','수영장에 제 수건을 가져가도 되나요?','숙소 수영장에 가기 전에 개인 수건을 써도 되는지 물을 때'],
+  ['일상','Could you turn the light off on your way out?','나갈 때 불 좀 꺼 줄래요?','먼저 방을 나가는 사람에게 조명을 꺼 달라고 할 때'],
+  ['일상','I’m in no rush.','저는 급하지 않아요.','상대가 서두르지 않아도 된다고 안심시켜 줄 때'],
+  ['일상','I’ll meet you halfway.','중간 지점에서 만날게요.','서로 다른 곳에 있는 두 사람이 이동 거리를 나누기로 할 때'],
+  ['일상','I could use a break.','잠깐 쉬면 좋겠어요.','한동안 쉬지 않고 일해서 휴식이 필요하다고 말할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
