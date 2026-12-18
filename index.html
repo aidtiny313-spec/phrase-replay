@@ -364,6 +364,22 @@ const pronunciationExamples = [
   ['일상','Could you move your car for a minute?','차를 잠깐 옮겨 주실 수 있나요?','다른 사람의 차가 주차장 출입구를 막고 있을 때'],
   ['일상','I’ll take the next shift.','다음 근무는 제가 맡을게요.','교대로 근무하는 동료에게 다음 차례를 맡겠다고 할 때'],
   ['일상','I didn’t realize it was already that late.','벌써 그렇게 늦은 줄 몰랐어요.','일에 집중하다가 시간을 보고 놀랐을 때'],
+  // 2026-12-18
+  ['카페','Can you make the hot chocolate with dark chocolate?','핫초코를 다크초콜릿으로 만들어 주실 수 있나요?','카페에서 다크초콜릿을 넣은 핫초코를 주문하고 싶을 때'],
+  ['카페','Could you give me a paper bag for these?','이것들 담을 종이봉투 하나 주실 수 있나요?','카페에서 산 원두와 컵을 같이 들고 갈 봉투가 필요할 때'],
+  ['카페','Could you turn the music up a little out here?','여기 바깥쪽은 음악 소리를 조금 키워 주실 수 있나요?','카페 테라스에서 실내 음악이 거의 들리지 않을 때'],
+  ['식당','Can I get the eggs over easy?','달걀은 뒤집어서 노른자가 흐를 정도로만 익혀 주실 수 있나요?','미국식 아침 메뉴를 주문하면서 달걀 굽기를 지정할 때'],
+  ['식당','Do you charge for extra bread?','빵을 더 받으면 추가 요금이 있나요?','식사 중에 빵을 더 주문하기 전에 가격을 확인할 때'],
+  ['식당','Could you cancel the salad if it hasn’t been made yet?','샐러드를 아직 만들기 전이면 취소해 주실 수 있나요?','음식을 너무 많이 주문한 것 같아 한 메뉴를 취소하고 싶을 때'],
+  ['식당','Could you bring a little soy sauce?','간장 조금 가져다주실 수 있나요?','음식을 찍어 먹을 간장이 필요할 때'],
+  ['여행','Is there a place to exchange currency nearby?','근처에 환전할 곳이 있나요?','현지 현금이 필요해 가까운 환전소를 찾을 때'],
+  ['여행','Do I need to book the return trip separately?','돌아오는 편은 따로 예약해야 하나요?','교통편을 예약하면서 왕복이 한 번에 처리되는지 확인할 때'],
+  ['여행','Can you add my frequent flyer number to the booking?','예약에 제 항공사 마일리지 회원번호를 추가해 주실 수 있나요?','항공권을 산 뒤 마일리지를 적립하고 싶을 때'],
+  ['여행','Is the parking lot locked overnight?','밤에는 주차장 출입구를 잠그나요?','숙소에서 새벽에 차를 빼야 해서 야간 출입이 가능한지 물을 때'],
+  ['일상','I owe you one.','이번에 신세 졌어요.','급할 때 도와준 사람에게 고마움을 전할 때'],
+  ['일상','Can you take a message for me?','제게 전할 말을 받아 적어 줄래요?','자리를 비우는 동안 걸려 오는 전화의 용건을 부탁할 때'],
+  ['일상','I think I left the stove on.','가스레인지를 켜 둔 것 같아요.','집을 나선 뒤 불을 껐는지 확신이 없을 때'],
+  ['일상','Would you mind speaking up a little?','조금만 더 크게 말해 줄래요?','가까이 있는 상대의 목소리가 작아 잘 들리지 않을 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
