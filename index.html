@@ -380,6 +380,22 @@ const pronunciationExamples = [
   ['일상','Can you take a message for me?','제게 전할 말을 받아 적어 줄래요?','자리를 비우는 동안 걸려 오는 전화의 용건을 부탁할 때'],
   ['일상','I think I left the stove on.','가스레인지를 켜 둔 것 같아요.','집을 나선 뒤 불을 껐는지 확신이 없을 때'],
   ['일상','Would you mind speaking up a little?','조금만 더 크게 말해 줄래요?','가까이 있는 상대의 목소리가 작아 잘 들리지 않을 때'],
+  // 2026-12-19
+  ['카페','Do you have a milk alternative that isn’t sweetened?','가당하지 않은 우유 대체품이 있나요?','라테에 넣을 무가당 식물성 우유를 찾을 때'],
+  ['카페','Could you put the syrup in a separate cup?','시럽을 작은 컵에 따로 담아 주실 수 있나요?','음료를 받은 뒤 직접 시럽을 넣어 당도를 맞추고 싶을 때'],
+  ['카페','Could I get an extra napkin for the spill?','쏟은 걸 닦게 냅킨 한 장 더 주실래요?','카페에서 음료를 조금 흘렸을 때'],
+  ['카페','Is this the line to order or to pick up?','여기는 주문하는 줄인가요, 받는 줄인가요?','카페에 줄이 여러 개 있어 어디에 서야 할지 모를 때'],
+  ['식당','Is the fish served whole?','생선은 통째로 나오나요?','생선 요리가 통째로 나오는지 주문 전에 확인할 때'],
+  ['식당','Does the set menu change from day to day?','코스 메뉴는 매일 바뀌나요?','다시 방문할 계획이 있어 코스 구성이 날마다 달라지는지 물을 때'],
+  ['식당','Can we move our reservation up by half an hour?','예약을 30분 앞당길 수 있나요?','일정이 일찍 끝나 식당에 예정보다 빨리 가고 싶을 때'],
+  ['식당','Is there a minimum order per person?','1인당 최소 주문 금액이 있나요?','여럿이 식당에 가기 전에 사람마다 얼마 이상 주문해야 하는지 물을 때'],
+  ['여행','Where do I pick up the keys after hours?','운영 시간이 지난 뒤에는 어디서 열쇠를 받나요?','숙소 프런트가 문을 닫은 뒤 도착할 예정일 때'],
+  ['여행','Do I have to collect my bags during the layover?','경유지에서 수하물을 찾아야 하나요?','연결편으로 짐이 자동으로 넘어가는지 확인할 때'],
+  ['여행','Is there a discount for booking online?','온라인으로 예약하면 할인되나요?','관광지 입장권을 현장과 온라인 중 어디에서 살지 결정할 때'],
+  ['일상','I didn’t get around to it today.','오늘은 그 일까지 못 했어요.','다른 일을 하느라 예정했던 일을 끝내지 못했을 때'],
+  ['일상','Could you jot that down for me?','그거 잠깐 적어 줄래요?','손이 바빠 직접 메모하기 어려울 때'],
+  ['일상','Let’s see how it goes.','일단 어떻게 되는지 지켜봐요.','지금 결론을 내리기 어려워 진행 상황을 더 보기로 할 때'],
+  ['일상','I could do with a hand in the kitchen.','주방에서 좀 도와주면 좋겠어요.','요리할 일이 많아 함께 준비해 줄 사람이 필요할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
