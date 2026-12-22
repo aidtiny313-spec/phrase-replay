@@ -428,6 +428,22 @@ const pronunciationExamples = [
   ['일상','Should I leave my shoes by the door?','신발은 문 옆에 벗어 두면 되나요?','처음 방문한 집에서 신발을 어디에 둘지 물을 때'],
   ['일상','I’m glad we cleared that up.','오해가 풀려서 다행이에요.','서로 다르게 이해했던 일을 대화로 풀고 나서 말할 때'],
   ['일상','Could you help me reset the clock on the oven?','오븐 시계를 다시 맞추는 것 좀 도와줄래요?','정전 뒤 오븐에 표시된 시간이 틀려 다시 설정할 때'],
+  // 2026-12-22
+  ['카페','Could you weigh out a hundred grams of these beans?','이 원두를 100그램만 달아 주실 수 있나요?','원두를 무게 단위로 파는 카페에서 소량만 사고 싶을 때'],
+  ['카페','Is this your order or mine?','이거 주문하신 건가요, 아니면 제 건가요?','픽업대에 비슷한 음료가 놓여 있어 옆 손님에게 확인할 때'],
+  ['카페','Do you have a quieter area for working?','작업하기에 좀 더 조용한 공간이 있나요?','카페 안에서 노트북으로 집중해서 일할 자리를 찾을 때'],
+  ['식당','Could you ask the chef what gives this dish its smoky flavor?','이 요리의 훈연 향이 어디서 나는지 셰프에게 물어봐 주실 수 있나요?','요리를 먹다가 독특한 훈연 향이 궁금할 때'],
+  ['식당','Can we order another round of drinks?','음료 한 잔씩 더 주문할 수 있을까요?','일행이 마시던 음료를 다 마셔 추가로 주문할 때'],
+  ['식당','Do you have a table with room for a stroller?','유모차를 둘 공간이 있는 자리가 있나요?','유모차를 접지 않고 옆에 둘 수 있는 자리를 찾을 때'],
+  ['식당','Could you bring a steak knife?','스테이크용 칼 하나 가져다주실 수 있나요?','기본 식탁용 칼로는 고기를 자르기 어려울 때'],
+  ['여행','Is there a place to shower after we check out?','체크아웃한 뒤에 샤워할 수 있는 곳이 있나요?','객실을 비운 뒤에도 호텔의 샤워 시설을 쓸 수 있는지 물을 때'],
+  ['여행','Can I buy the ticket on board?','탑승한 뒤에 표를 살 수 있나요?','매표소가 닫혀 있어 차 안에서 표를 살 수 있는지 확인할 때'],
+  ['여행','Does the tour involve a lot of walking?','이 투어는 많이 걸어야 하나요?','투어에 참여하기 전에 걷는 양을 가늠할 때'],
+  ['여행','How often does this tram run?','이 트램은 몇 분 간격으로 다니나요?','정류장에서 다음 차를 얼마나 기다릴지 알고 싶을 때'],
+  ['일상','Could you water the plants while I’m away?','제가 집을 비우는 동안 화분에 물 좀 줄래요?','며칠간 집을 비우게 되어 지인에게 화분 관리를 부탁할 때'],
+  ['일상','I’ll leave a note on the fridge.','냉장고에 메모를 붙여 둘게요.','가족이 나중에 볼 수 있도록 전달 사항을 적어 둘 때'],
+  ['일상','Feel free to make yourself at home.','편하게 계세요.','집에 온 손님에게 긴장을 풀고 편히 있으라고 할 때'],
+  ['일상','I can squeeze it in before lunch.','점심 전에 짬을 내서 할 수 있어요.','일정이 빠듯하지만 점심 전에 짧은 일을 끼워 넣을 수 있을 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
