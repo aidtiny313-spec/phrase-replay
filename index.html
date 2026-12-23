@@ -444,6 +444,22 @@ const pronunciationExamples = [
   ['일상','I’ll leave a note on the fridge.','냉장고에 메모를 붙여 둘게요.','가족이 나중에 볼 수 있도록 전달 사항을 적어 둘 때'],
   ['일상','Feel free to make yourself at home.','편하게 계세요.','집에 온 손님에게 긴장을 풀고 편히 있으라고 할 때'],
   ['일상','I can squeeze it in before lunch.','점심 전에 짬을 내서 할 수 있어요.','일정이 빠듯하지만 점심 전에 짧은 일을 끼워 넣을 수 있을 때'],
+  // 2026-12-23
+  ['카페','Could I get a cup of hot water for this tea?','이 차를 우릴 뜨거운 물 한 컵 주실 수 있나요?','카페에서 티백만 먼저 받아 뜨거운 물을 부탁할 때'],
+  ['카페','Can you set two scones aside for me?','스콘 두 개만 따로 빼 놔 주실 수 있나요?','품절되기 전에 전화로 빵을 미리 확보해 두고 싶을 때'],
+  ['카페','Is the foam on this drink dairy-free?','이 음료 위 거품에는 유제품이 안 들어가나요?','식물성 우유로 주문한 음료의 토핑에도 유제품이 들어가는지 확인할 때'],
+  ['카페','Do you serve any drinks with coffee jelly?','커피 젤리가 들어가는 음료도 있나요?','카페에서 씹는 식감이 있는 음료를 찾을 때'],
+  ['식당','Could we sit somewhere with more light?','조금 더 밝은 자리에 앉을 수 있을까요?','식당 조명이 어두워 메뉴판을 읽기 어려울 때'],
+  ['식당','Can you send me an itemized receipt by email?','항목별로 나온 영수증을 이메일로 보내 주실 수 있나요?','식사비를 정산하기 위해 주문 내역이 적힌 영수증이 필요할 때'],
+  ['식당','Do you serve breakfast all day?','아침 메뉴는 하루 종일 주문할 수 있나요?','오후에 식당을 방문해 아침 메뉴를 먹고 싶을 때'],
+  ['여행','What happens if I miss my connection?','연결편을 놓치면 어떻게 되나요?','첫 항공편이 지연되어 다음 비행기를 놓칠까 봐 항공사에 물을 때'],
+  ['여행','Can you store my suitcase upright?','제 캐리어를 세워서 보관해 주실 수 있나요?','깨지기 쉬운 물건이 든 짐을 보관소에 맡길 때'],
+  ['여행','Could I have a room with twin beds?','싱글 침대 두 개가 있는 방으로 주실 수 있나요?','동행과 침대를 각각 쓰고 싶어 호텔에 객실 유형을 요청할 때'],
+  ['여행','Can I get off through the rear doors?','뒷문으로 내려도 되나요?','처음 타는 버스에서 하차할 때 쓰는 문을 확인할 때'],
+  ['일상','I’ll take your word for it.','그 말 믿을게요.','직접 확인하기는 어렵지만 상대의 설명을 믿기로 할 때'],
+  ['일상','Could you turn the page for me?','페이지 좀 넘겨 줄래요?','양손으로 연주하는 중에 옆 사람에게 악보를 넘겨 달라고 할 때'],
+  ['일상','I hope I didn’t wake you.','제가 깨운 건 아니었으면 좋겠어요.','이른 아침에 전화했는데 상대가 잠긴 목소리로 받을 때'],
+  ['일상','I’ll throw in a load of laundry.','세탁기 한 번 돌릴게요.','빨랫감이 모여 세탁기에 넣고 빨래를 시작하려 할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
