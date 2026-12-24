@@ -460,6 +460,22 @@ const pronunciationExamples = [
   ['일상','Could you turn the page for me?','페이지 좀 넘겨 줄래요?','양손으로 연주하는 중에 옆 사람에게 악보를 넘겨 달라고 할 때'],
   ['일상','I hope I didn’t wake you.','제가 깨운 건 아니었으면 좋겠어요.','이른 아침에 전화했는데 상대가 잠긴 목소리로 받을 때'],
   ['일상','I’ll throw in a load of laundry.','세탁기 한 번 돌릴게요.','빨랫감이 모여 세탁기에 넣고 빨래를 시작하려 할 때'],
+  // 2026-12-24
+  ['카페','Do you have any mugs with a wider handle?','손잡이가 좀 더 큰 머그컵도 있나요?','카페에서 판매하는 머그컵 중 손에 잘 맞는 것을 찾을 때'],
+  ['카페','Can I get a receipt without the prices on it?','가격이 안 찍힌 영수증을 받을 수 있나요?','카페에서 선물용 물건을 사고 교환용 영수증을 요청할 때'],
+  ['카페','Could you pour the steamed milk over the espresso at the table?','테이블에서 에스프레소에 데운 우유를 부어 주실 수 있나요?','우유와 에스프레소가 따로 나오는 메뉴를 받아 바로 섞어 달라고 할 때'],
+  ['식당','What wines do you serve by the glass?','잔으로 주문할 수 있는 와인은 어떤 게 있나요?','병 전체를 주문할 필요 없이 한 잔만 마시고 싶을 때'],
+  ['식당','Could you let me know if the table rocks before we sit down?','앉기 전에 테이블이 흔들리는지 확인해 주실 수 있나요?','테이블이 고르지 않은 바닥에 놓여 있어 흔들릴까 걱정될 때'],
+  ['식당','Is the tofu firm or soft in this dish?','이 요리에 들어가는 두부는 단단한 두부인가요, 부드러운 두부인가요?','사진 없이 메뉴를 보고 두부의 식감을 확인할 때'],
+  ['식당','Can I trade seats so I can hear you better?','말이 더 잘 들리게 자리를 바꿔도 될까요?','여럿이 식사하는 도중 상대 가까이로 자리를 옮기고 싶을 때'],
+  ['여행','How far in advance can I check in online?','온라인 체크인은 출발 며칠 전부터 할 수 있나요?','항공권을 산 뒤 온라인 체크인이 열리는 시점을 확인할 때'],
+  ['여행','Is the beach accessible at high tide?','밀물 때도 해변에 들어갈 수 있나요?','해안 산책을 계획하면서 물이 들어왔을 때 통행 가능한지 물을 때'],
+  ['여행','Can this ticket be transferred to another person?','이 표를 다른 사람에게 양도할 수 있나요?','여행을 함께 가기로 한 사람이 바뀌어 표를 넘길 수 있는지 물을 때'],
+  ['여행','Does the room have blackout curtains?','객실에 암막 커튼이 있나요?','낮에 쉬어야 해서 햇빛을 막을 수 있는 방인지 확인할 때'],
+  ['일상','I’ll take the recycling out tonight.','오늘 저녁에 재활용품을 내놓을게요.','가족에게 재활용품 배출을 맡겠다고 할 때'],
+  ['일상','Could you take a look at this loose button?','이 단추가 헐거운데 좀 봐줄래요?','옷을 입기 전에 단추가 떨어질 것 같아 확인을 부탁할 때'],
+  ['일상','Can you tell me when the timer goes off?','타이머가 울리면 알려 줄래요?','다른 방에 있어 타이머 소리를 못 들을 수 있을 때'],
+  ['일상','Could you help me fold this fitted sheet?','이 고무줄 달린 침대 시트 접는 것 좀 도와줄래요?','세탁한 매트리스 커버를 혼자 접기 어려울 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
