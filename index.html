@@ -476,6 +476,22 @@ const pronunciationExamples = [
   ['일상','Could you take a look at this loose button?','이 단추가 헐거운데 좀 봐줄래요?','옷을 입기 전에 단추가 떨어질 것 같아 확인을 부탁할 때'],
   ['일상','Can you tell me when the timer goes off?','타이머가 울리면 알려 줄래요?','다른 방에 있어 타이머 소리를 못 들을 수 있을 때'],
   ['일상','Could you help me fold this fitted sheet?','이 고무줄 달린 침대 시트 접는 것 좀 도와줄래요?','세탁한 매트리스 커버를 혼자 접기 어려울 때'],
+  // 2026-12-26
+  ['카페','What does cascara taste like?','카스카라는 어떤 맛이 나요?','커피 열매 껍질로 우린 차를 메뉴에서 처음 봤을 때'],
+  ['카페','Could you dust just one of the pastries with powdered sugar?','페이스트리 하나에만 슈거파우더를 뿌려 주실 수 있나요?','일행과 같은 페이스트리를 시키면서 토핑을 다르게 부탁할 때'],
+  ['카페','Is that price for a single pod or the whole sleeve?','그 가격은 캡슐 하나 값인가요, 한 줄 전체 값인가요?','카페에서 진열된 커피 캡슐의 가격 단위를 확인할 때'],
+  ['카페','Could you label the cups with our names?','컵에 저희 이름을 적어 주실 수 있나요?','여러 사람의 테이크아웃 음료를 한꺼번에 주문해 구별하고 싶을 때'],
+  ['식당','Could you decant the wine before the main course?','메인 요리가 나오기 전에 와인을 디캔터에 옮겨 주실 수 있나요?','와인을 메인 요리와 곁들이기 전에 미리 공기에 닿게 하고 싶을 때'],
+  ['식당','Does the restaurant charge a fee for serving a cake we bring?','저희가 가져온 케이크를 내주시는 데 별도 요금이 있나요?','생일 케이크를 식당에 가져가기 전에 서빙 비용을 확인할 때'],
+  ['식당','Could you show us how to crack the crab claws?','게 집게발을 어떻게 깨는지 보여주시겠어요?','게 요리와 함께 나온 도구를 처음 써 볼 때'],
+  ['식당','Would it be okay to light these candles at the table?','테이블에서 이 초에 불을 붙여도 될까요?','식당에서 생일을 축하하기 전에 케이크에 초를 켜도 되는지 물을 때'],
+  ['여행','Has our flight been diverted to another airport?','저희 비행기가 다른 공항으로 우회한 건가요?','기내 방송에서 예정과 다른 공항 이름을 듣고 승무원에게 확인할 때'],
+  ['여행','Where am I on the standby list?','대기 명단에서 제가 몇 번째인가요?','공항에서 빈 좌석이 나기를 기다리며 탑승 순서를 확인할 때'],
+  ['여행','Do I need to recheck my bag after clearing customs?','세관을 통과한 뒤에 짐을 다시 부쳐야 하나요?','국제선에서 국내선으로 갈아탈 때 위탁 수하물의 처리 절차를 물을 때'],
+  ['여행','Is this the quiet car?','이 칸은 조용히 해야 하는 객차인가요?','기차에서 전화를 받기 전에 조용히 해야 하는 객차인지 확인할 때'],
+  ['일상','When should I put the old mattress out for pickup?','수거해 가도록 오래된 매트리스를 언제 내놓으면 되나요?','대형 폐기물 수거를 신청하고 길가에 내놓을 시간을 확인할 때'],
+  ['일상','Have you cleaned the lint trap in the dryer?','건조기 먼지 필터는 청소했어요?','가족과 빨래를 하다가 건조기를 쓰기 전에 확인할 때'],
+  ['일상','Could you tighten the screws on the top hinge?','위쪽 경첩 나사를 좀 조여 주실 수 있나요?','문이 처져 닫기 어려울 때 수리를 부탁할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
