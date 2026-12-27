@@ -492,6 +492,22 @@ const pronunciationExamples = [
   ['일상','When should I put the old mattress out for pickup?','수거해 가도록 오래된 매트리스를 언제 내놓으면 되나요?','대형 폐기물 수거를 신청하고 길가에 내놓을 시간을 확인할 때'],
   ['일상','Have you cleaned the lint trap in the dryer?','건조기 먼지 필터는 청소했어요?','가족과 빨래를 하다가 건조기를 쓰기 전에 확인할 때'],
   ['일상','Could you tighten the screws on the top hinge?','위쪽 경첩 나사를 좀 조여 주실 수 있나요?','문이 처져 닫기 어려울 때 수리를 부탁할 때'],
+  // 2026-12-27
+  ['카페','Could you toast the marshmallows on top?','위에 올린 마시멜로를 살짝 구워 주실 수 있나요?','핫초코에 올라가는 마시멜로를 노릇하게 구워 달라고 할 때'],
+  ['카페','Can I take some used coffee grounds for my compost?','퇴비에 넣으려고 커피 찌꺼기를 좀 가져가도 될까요?','카페에서 추출하고 남은 커피 찌꺼기를 받아 가고 싶을 때'],
+  ['카페','Could you bring the coffees out one at a time?','커피를 한 잔씩 시간차를 두고 가져다주실 수 있나요?','일행이 차례로 도착할 예정이라 각자 도착할 때 따뜻한 커피를 받고 싶을 때'],
+  ['식당','Is the fish priced by weight?','생선 가격은 무게에 따라 달라지나요?','통생선 요리를 주문하기 전에 가격을 어떻게 매기는지 물을 때'],
+  ['식당','Could we get a small plate for the bones?','뼈를 놓을 작은 접시를 주실 수 있나요?','뼈가 있는 요리를 먹으면서 발라낸 뼈를 따로 놓고 싶을 때'],
+  ['식당','How long does the soufflé take to make?','수플레가 나오기까지 얼마나 걸리나요?','주문 후 굽는 디저트를 기다릴 시간이 충분한지 확인할 때'],
+  ['식당','What’s the best way to reheat this at home?','집에서 이걸 어떻게 데우는 게 가장 맛있나요?','남은 음식을 포장하면서 데우는 방법을 물을 때'],
+  ['여행','Does this bus stop for passport checks at the border?','이 버스는 국경에서 여권 검사를 받으려고 정차하나요?','국경을 넘는 버스에 타기 전에 이동 절차를 확인할 때'],
+  ['여행','Can I take an earlier train with this ticket?','이 표로 더 이른 기차를 타도 되나요?','역에 일찍 도착해 예매한 시간보다 앞선 열차를 타고 싶을 때'],
+  ['여행','Can you send my suitcase ahead to my next hotel?','제 여행 가방을 다음 호텔로 먼저 보내 주실 수 있나요?','중간에 관광할 곳이 있어 짐만 다음 숙소로 보내려 할 때'],
+  ['여행','Is the top bunk already taken?','위층 침대에 이미 자리가 찼나요?','호스텔 이층 침대에서 빈자리를 확인할 때'],
+  ['일상','One of the floor tiles is coming loose.','바닥 타일 하나가 들뜨고 있어요.','집주인이나 수리 기사에게 바닥 상태를 설명할 때'],
+  ['일상','Could you sew this button back on?','이 단추를 다시 달아 주실 수 있나요?','떨어진 단추를 옷과 함께 수선집에 가져갔을 때'],
+  ['일상','Can I borrow your tape measure for a minute?','줄자 잠깐 빌려도 될까요?','가구를 들여놓을 공간의 크기를 재려 할 때'],
+  ['일상','Will this sweater shrink in the wash?','이 스웨터는 세탁하면 줄어들까요?','옷을 사기 전에 세탁하면 크기가 변하는지 물을 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
