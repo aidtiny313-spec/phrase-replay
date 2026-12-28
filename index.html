@@ -508,6 +508,22 @@ const pronunciationExamples = [
   ['일상','Could you sew this button back on?','이 단추를 다시 달아 주실 수 있나요?','떨어진 단추를 옷과 함께 수선집에 가져갔을 때'],
   ['일상','Can I borrow your tape measure for a minute?','줄자 잠깐 빌려도 될까요?','가구를 들여놓을 공간의 크기를 재려 할 때'],
   ['일상','Will this sweater shrink in the wash?','이 스웨터는 세탁하면 줄어들까요?','옷을 사기 전에 세탁하면 크기가 변하는지 물을 때'],
+  // 2026-12-28
+  ['카페','Do I give you my table number when I order?','주문할 때 테이블 번호를 알려 드리면 되나요?','카운터에서 주문하고 자리에서 음료를 받는 카페를 처음 이용할 때'],
+  ['카페','Is your house roast available in small bags?','이 카페에서 볶은 원두를 소포장으로도 살 수 있나요?','매장에서 마신 커피의 원두를 조금만 사 가고 싶을 때'],
+  ['카페','Does this drink come with a spoon for the foam?','이 음료에는 거품을 떠먹을 숟가락도 나오나요?','거품이 두껍게 올라간 음료를 주문할 때'],
+  ['카페','Is there somewhere I can hang my wet umbrella?','젖은 우산을 걸어 둘 곳이 있나요?','비 오는 날 카페에 들어가 우산을 둘 곳을 찾을 때'],
+  ['식당','Could we get a serving spoon for this dish?','이 요리를 덜어 먹을 큰 숟가락 하나 주실 수 있나요?','여럿이 나눠 먹는 요리가 나왔는데 덜어 먹을 도구가 없을 때'],
+  ['식당','Can you make the fries extra crispy?','감자튀김을 더 바삭하게 튀겨 주실 수 있나요?','감자튀김을 주문하면서 원하는 식감을 말할 때'],
+  ['식당','How long will you hold our table if we’re running late?','저희가 늦으면 예약석을 얼마나 오래 비워 두시나요?','예약 시간보다 늦을 것 같아 식당에 전화할 때'],
+  ['여행','Does my rail pass cover this route?','제 철도 패스로 이 노선을 이용할 수 있나요?','여행 중 타려는 열차가 패스 적용 대상인지 확인할 때'],
+  ['여행','Does the night train have a dining car?','이 야간 열차에 식당칸이 있나요?','밤새 기차를 타기 전에 열차 안에서 식사할 수 있는지 확인할 때'],
+  ['여행','How far in advance do we need to arrive with a car?','차를 가지고 가면 출발 몇 분 전까지 도착해야 하나요?','차량을 싣는 페리를 예약하면서 탑승 수속 시간을 확인할 때'],
+  ['여행','Is the seat belt sign still on?','아직 안전벨트 표시등이 켜져 있나요?','비행 중 자리에서 일어나도 되는지 옆 사람에게 물을 때'],
+  ['일상','Does this coat have to be dry-cleaned?','이 코트는 꼭 드라이클리닝해야 하나요?','코트를 세탁하기 전에 관리 방법을 물을 때'],
+  ['일상','How long should I wait before touching the paint?','페인트를 만져도 되려면 얼마나 기다려야 하나요?','칠한 곳이 마를 때까지 걸리는 시간을 확인할 때'],
+  ['일상','Do you have an extension cord that will reach the couch?','소파까지 닿을 만한 연장 코드 있어요?','콘센트가 멀어서 소파 근처에서 전자기기를 쓰기 어려울 때'],
+  ['일상','Could you check the mailbox while I’m away?','제가 없는 동안 우편함 좀 확인해 줄 수 있어요?','며칠 집을 비우기 전에 가족이나 이웃에게 부탁할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
