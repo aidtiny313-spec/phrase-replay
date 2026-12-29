@@ -524,6 +524,22 @@ const pronunciationExamples = [
   ['일상','How long should I wait before touching the paint?','페인트를 만져도 되려면 얼마나 기다려야 하나요?','칠한 곳이 마를 때까지 걸리는 시간을 확인할 때'],
   ['일상','Do you have an extension cord that will reach the couch?','소파까지 닿을 만한 연장 코드 있어요?','콘센트가 멀어서 소파 근처에서 전자기기를 쓰기 어려울 때'],
   ['일상','Could you check the mailbox while I’m away?','제가 없는 동안 우편함 좀 확인해 줄 수 있어요?','며칠 집을 비우기 전에 가족이나 이웃에게 부탁할 때'],
+  // 2026-12-29
+  ['카페','Did my mobile order go through?','제가 앱으로 넣은 주문이 접수됐나요?','앱에서 결제한 뒤 주문 확인 화면이 뜨지 않아 매장 직원에게 물을 때'],
+  ['카페','Could you put the brownie in a box so it doesn’t get crushed?','브라우니가 눌리지 않게 상자에 담아 주실 수 있나요?','디저트를 가방에 넣어 가져갈 때 단단한 포장을 부탁할 때'],
+  ['카페','Is this the line for ordering or for picking up?','여기는 주문하는 줄인가요, 음료 받는 줄인가요?','카운터 앞에 줄이 두 개 있어 어디에 서야 할지 모를 때'],
+  ['카페','Do you sell gift cards I can send by email?','이메일로 보낼 수 있는 기프트카드를 판매하나요?','멀리 사는 친구에게 카페 이용권을 선물하고 싶을 때'],
+  ['식당','Is the skin on the fish meant to be eaten?','이 생선 껍질도 먹는 건가요?','껍질째 나온 생선 요리를 어떻게 먹는지 물을 때'],
+  ['식당','Could you keep the rest warm while I wait for my friends?','친구들이 올 때까지 나머지 음식은 따뜻하게 보관해 주실 수 있나요?','일행이 늦어 함께 먹을 음식을 잠시 주방에 맡기고 싶을 때'],
+  ['식당','Which of these dishes is easiest to eat with chopsticks?','이 요리들 중에 젓가락으로 먹기 가장 편한 건 뭐예요?','젓가락 사용이 익숙하지 않아 먹기 편한 메뉴를 고를 때'],
+  ['식당','Could you leave a little room on the plate for the side dish?','곁들임 요리를 놓을 자리를 접시에 조금 남겨 주시겠어요?','뷔페에서 직원이 음식을 덜어 줄 때 한 접시에 여러 가지를 담고 싶을 때'],
+  ['여행','Where do I get my tax refund stamped?','세금 환급 서류는 어디에서 도장을 받나요?','출국 전에 구매 내역을 확인받을 창구를 찾을 때'],
+  ['여행','Which part of the boat moves the least?','배에서 어디가 가장 덜 흔들리나요?','멀미가 걱정돼 배에서 앉을 곳을 고를 때'],
+  ['여행','Can you reactivate my room key?','객실 키를 다시 쓸 수 있게 해 주시겠어요?','호텔 객실 카드키가 작동하지 않아 프런트에 갔을 때'],
+  ['일상','Could you turn down the doorbell volume?','초인종 소리를 좀 줄여 줄래요?','초인종 소리가 너무 커서 가족에게 볼륨 조절을 부탁할 때'],
+  ['일상','Is there a spare key I can leave with my neighbor?','이웃에게 맡겨 둘 여분의 열쇠가 있나요?','집을 비울 때를 대비해 여분 열쇠가 있는지 확인할 때'],
+  ['일상','The parcel locker won’t open with this code.','이 번호로는 무인 택배함이 안 열려요.','문자로 받은 번호가 먹히지 않아 관리실에 문의할 때'],
+  ['일상','Could you put the screen protector on for me?','액정 보호 필름 좀 붙여 주시겠어요?','휴대폰 매장에서 필름을 사면서 부착도 부탁할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
