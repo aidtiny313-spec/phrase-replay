@@ -540,6 +540,22 @@ const pronunciationExamples = [
   ['일상','Is there a spare key I can leave with my neighbor?','이웃에게 맡겨 둘 여분의 열쇠가 있나요?','집을 비울 때를 대비해 여분 열쇠가 있는지 확인할 때'],
   ['일상','The parcel locker won’t open with this code.','이 번호로는 무인 택배함이 안 열려요.','문자로 받은 번호가 먹히지 않아 관리실에 문의할 때'],
   ['일상','Could you put the screen protector on for me?','액정 보호 필름 좀 붙여 주시겠어요?','휴대폰 매장에서 필름을 사면서 부착도 부탁할 때'],
+  // 2026-12-30
+  ['카페','Can I pay with the balance on two gift cards?','기프트카드 두 장에 남은 금액을 합쳐서 결제할 수 있나요?','잔액이 조금씩 남은 카페 기프트카드로 결제하려 할 때'],
+  ['카페','Could I get a saucer for this cup?','이 컵에 받침 하나 주실 수 있나요?','카페에서 컵 받침이 필요할 때'],
+  ['카페','Could you leave a bit of room in the cup so it won’t spill?','흘리지 않게 컵 위쪽에 공간을 조금 남겨 주실 수 있나요?','뚜껑 없이 커피를 들고 이동하기 전에 부탁할 때'],
+  ['카페','Can you switch off the heater above our table?','저희 테이블 위에 있는 난방기를 꺼 주실 수 있나요?','카페 테라스에서 머리 위 난방기가 너무 뜨거울 때'],
+  ['식당','How charred is the crust supposed to be?','원래 도우 가장자리가 어느 정도까지 까맣게 구워지나요?','화덕 피자 가장자리가 많이 그을려 직원에게 확인할 때'],
+  ['식당','Can I add another skewer without ordering a whole set?','세트 전체를 주문하지 않고 꼬치 하나만 추가할 수 있나요?','꼬치 세트를 먹다가 한 종류만 더 먹고 싶을 때'],
+  ['식당','Does this mustard have a strong kick?','이 머스터드는 톡 쏘는 맛이 강한가요?','처음 보는 머스터드를 음식에 곁들이기 전에 맛을 물을 때'],
+  ['여행','Are snow chains included with the rental car?','렌터카에 스노 체인도 포함되나요?','눈이 많이 오는 지역으로 운전하기 전에 장비를 확인할 때'],
+  ['여행','Which exit has a ramp instead of stairs?','어느 출구로 나가면 계단 대신 경사로가 있나요?','무거운 캐리어를 끌고 역 밖으로 나갈 때'],
+  ['여행','Is the road to the lookout closed today?','오늘 전망대로 가는 도로가 통제됐나요?','전망대로 차를 몰고 가기 전에 길이 열려 있는지 확인할 때'],
+  ['여행','Has anyone turned in a blue scarf?','누가 파란 목도리를 주워서 맡겼나요?','여행 중 목도리를 잃어버려 분실물 센터에 문의할 때'],
+  ['일상','Do you know which breaker controls the kitchen outlets?','어느 차단기가 주방 콘센트에 연결돼 있는지 알아요?','주방 콘센트에 전기가 들어오지 않아 가족에게 물을 때'],
+  ['일상','Can you hold the door open with the doorstop?','문 고정대로 문 좀 열어 둘래요?','짐을 여러 번 옮겨야 해서 문이 닫히지 않게 부탁할 때'],
+  ['일상','The shower drain is backing up again.','샤워실 배수구에서 물이 또 역류해요.','샤워실 바닥으로 물이 올라와 관리실에 알릴 때'],
+  ['일상','Can I renew my library card online?','도서관 회원증을 온라인으로 갱신할 수 있나요?','회원증 유효 기간이 끝나 도서관에 문의할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
