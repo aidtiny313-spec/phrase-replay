@@ -572,6 +572,22 @@ const pronunciationExamples = [
   ['일상','Does your chair squeak every time you lean back?','등받이에 기댈 때마다 의자에서 삐걱 소리가 나요?','옆자리에서 반복해서 소리가 나 어디서 나는지 확인할 때'],
   ['일상','Could you update the calendar invite with the new address?','캘린더 초대에 새 주소를 반영해 줄래요?','모임 장소가 바뀌어 참가자들이 새 주소를 볼 수 있게 부탁할 때'],
   ['일상','Did you lock the deadbolt before you left?','나오기 전에 현관 보조 잠금장치도 잠갔어요?','집을 나선 뒤 동행한 가족에게 현관문 잠금 상태를 확인할 때'],
+  // 2027-01-01
+  ['카페','Are you hosting a cupping session this weekend?','이번 주말에 커피 시음 모임을 여시나요?','카페에서 원두별 향과 맛을 비교하는 행사에 참여하고 싶을 때'],
+  ['카페','Do you serve the tea in a pot or by the cup?','차는 주전자로 나오나요, 한 잔씩 나오나요?','일행과 차를 나눠 마실 수 있는지 확인할 때'],
+  ['카페','Is this seat reserved for the book club?','이 자리는 독서 모임 예약석인가요?','카페에 모임 안내가 붙어 있어 빈자리에 앉아도 될지 물을 때'],
+  ['카페','Could you strain out the seeds in the smoothie?','스무디에 들어간 씨를 걸러 주실 수 있나요?','베리 스무디를 시키면서 씹히는 씨를 빼고 싶을 때'],
+  ['식당','Can you leave the raw onions off my burger?','제 버거에서 생양파는 빼 주실 수 있나요?','익힌 양파는 괜찮지만 생양파는 빼고 주문할 때'],
+  ['식당','Which of these dishes can be served at room temperature?','이 요리들 중에 실온으로 내주실 수 있는 건 뭐예요?','너무 뜨겁거나 차갑지 않은 요리를 고르고 싶을 때'],
+  ['식당','Could you bring the rice when the curry comes out?','카레가 나올 때 밥도 같이 가져다주시겠어요?','따로 주문한 밥과 카레를 함께 먹고 싶을 때'],
+  ['식당','Is that cheese made with cow’s milk?','그 치즈는 소젖으로 만든 건가요?','치즈 모둠을 주문하면서 어떤 우유를 썼는지 궁금할 때'],
+  ['여행','Do I need to wave for the bus to stop here?','여기서는 버스를 세우려면 손을 흔들어야 하나요?','처음 가 본 곳의 정류장에서 버스 타는 방법을 확인할 때'],
+  ['여행','Can I ride the chairlift without skis?','스키 없이도 리프트를 탈 수 있나요?','스키장 전망을 보러 리프트만 이용하고 싶을 때'],
+  ['여행','Which switch turns on the reading light?','어느 스위치를 누르면 독서등이 켜지나요?','야간 열차에서 주변을 밝히지 않고 책을 읽고 싶을 때'],
+  ['일상','Can you move my lenses into these frames?','제 안경 렌즈를 이 테로 옮겨 끼울 수 있나요?','안경점에서 렌즈는 그대로 쓰고 테만 바꾸고 싶을 때'],
+  ['일상','Do I need to print the return label myself?','반품 라벨은 제가 직접 출력해야 하나요?','온라인 주문 상품을 반품하기 전에 포장 방법을 확인할 때'],
+  ['일상','When did you last change the air filter?','공기 필터를 마지막으로 언제 갈았어요?','공기청정기 필터를 교체할 때가 됐는지 확인할 때'],
+  ['일상','Could you save me a seat near the aisle?','통로 쪽 자리 하나 맡아 줄래요?','강연장에 먼저 도착한 친구에게 자리를 부탁할 때'],
 ].map(([theme,english,meaning,note],index)=>({id:'sample-'+index,theme,english,meaning,note}));
 const conversationChapters = [["카페","At the coffee shop","카페에서 주문하기",419,513],["식당","At the restaurant","식당에서 주문하기",4,219],["여행","At the hotel","호텔에서 대화하기",219,336],["일상","At home","집에서 나누는 일상 대화",336,419],["여행","At the airport","공항에서 대화하기",806,901],["일상","At the supermarket","슈퍼마켓에서 장보기",901,1006]].map(([theme,english,meaning,start,end]) => ({
   id: 'scene-' + start, theme, english, meaning, start, end,
